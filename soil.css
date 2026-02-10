@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+.bg {
+    min-height: 100vh;
+
+    /* YOUR GIVEN IMAGE PATH */
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.45),
+            rgba(0,0,0,0.45)
+        ),
+        url("https://thumbs.dreamstime.com/b/fresh-rice-paddy-field-bangladesh-agriculture-rural-farmers-318862108.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    color: #ffffff;
+    font-size: 38px;
+    margin-bottom: 30px;
+    animation: fadeDown 1s ease;
+}
+
+/* ===== MAIN CARD ===== */
+.card {
+    width: 900px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    display: flex;
+    padding: 30px;
+    gap: 30px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+    animation: fadeUp 1s ease;
+}
+
+/* ===== LEFT PANEL ===== */
+.left {
+    width: 50%;
+}
+.left select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1px solid #cfded8;
+    font-size: 14px;
+}
+
+.left h3 {
+    margin-bottom: 15px;
+    color: #2f5f52;
+}
+
+.left input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1px solid #cfded8;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.left input:focus {
+    outline: none;
+    border-color: #2fae8b;
+    box-shadow: 0 0 0 3px rgba(47,174,139,0.25);
+}
+
+.left button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, #2f9f7f, #46c2a1);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.left button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(47,159,127,0.4);
+}
+
+/* PATH */
+.path {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right {
+    width: 50%;
+}
+
+.right h3 {
+    margin-bottom: 15px;
+    color: #2f5f52;
+}
+
+.quality {
+    background: linear-gradient(to right, #2f9f7f, #46c2a1);
+    color: white;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    animation: pop 0.6s ease;
+}
+
+.report h4 {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.report ul {
+    margin-left: 20px;
+}
+
+.report p {
+    color: #444;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    0% { transform: scale(0.85); }
+    100% { transform: scale(1); }
+}

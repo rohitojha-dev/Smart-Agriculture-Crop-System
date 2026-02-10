@@ -1,0 +1,100 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+.bg{
+    min-height:100vh;
+    background:linear-gradient(135deg,#8fcfbf,#6fb7a4);
+    padding:30px;
+    color:#083b33;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.logo span{
+    font-weight:700;
+    font-size:20px;
+}
+
+h1{
+    margin:30px 0;
+    font-size:36px;
+    color:white;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.9);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.small{ height:180px; }
+.medium{ grid-column: span 1; }
+.big{ grid-column: span 1; }
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card input{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.card button{
+    margin-top:10px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#2f9f7f;
+    color:white;
+    cursor:pointer;
+}
+
+.temp{
+    font-size:40px;
+    margin:15px 0;
+}
+
+.percent{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.condition{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.alert{
+    margin-top:25px;
+    background:#c0392b;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+    display:none;
+}
+
+footer{
+    margin-top:40px;
+    font-size:12px;
+    color:#eafff8;
+}

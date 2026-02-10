@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Soil Analyzer Dashboard</title>
+    <link rel="stylesheet" href="soil.css">
+</head>
+<body>
+
+<div class="bg">
+    <h1 class="title">Soil Analyzer Dashboard</h1>
+
+    <div class="card">
+
+        <!-- LEFT -->
+        <div class="left">
+            <h3>Input Soil Parameters</h3>
+
+            <!-- ✅ NEW SELECT -->
+            <select id="analysisType" onchange="showInputs()">
+                <option value="">-- Select Analysis Type --</option>
+                <option value="ph">Soil pH & Moisture</option>
+                <option value="npk">Soil NPK Analysis</option>
+                <option value="full">Complete Soil Analysis</option>
+            </select>
+
+            <!-- pH + Moisture -->
+            <div id="phBox" style="display:none;">
+                <input type="number" id="ph" placeholder="Soil pH (0-14)" step="0.1">
+                <input type="number" id="moisture" placeholder="Moisture Level (%)">
+            </div>
+
+            <!-- NPK -->
+            <div id="npkBox" style="display:none;">
+                <input type="number" id="n" placeholder="Nitrogen (N) (kg/ha)">
+                <input type="number" id="p" placeholder="Phosphorus (P) (kg/ha)">
+                <input type="number" id="k" placeholder="Potassium (K) (kg/ha)">
+            </div>
+
+            <button onclick="analyzeSoil()">Analyze Soil</button>
+
+            <p class="path">Home Page &gt; Soil Analyzer &gt; Soil Report</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+            <h3>Soil Analysis Report</h3>
+
+            <div class="quality" id="quality">
+                🌿 Soil Quality: --
+            </div>
+
+            <div class="report">
+                <h4>Suitable Crops:</h4>
+                <ul id="crops">
+                    <li>--</li>
+                </ul>
+
+                <h4>Fertilizer Suggestion</h4>
+                <p id="fertilizer">--</p>
+
+                <h4>Soil Improvement Tips</h4>
+                <p id="tips">--</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ INLINE JS (FIXED) -->
+<script>
+function showInputs() {
+    const type = document.getElementById("analysisType").value;
+
+    document.getElementById("phBox").style.display = "none";
+    document.getElementById("npkBox").style.display = "none";
+
+    if (type === "ph") {
+        document.getElementById("phBox").style.display = "block";
+    }
+    if (type === "npk") {
+        document.getElementById("npkBox").style.display = "block";
+    }
+    if (type === "full") {
+        document.getElementById("phBox").style.display = "block";
+        document.getElementById("npkBox").style.display = "block";
+    }
+}
+
+function analyzeSoil() {
+
+    const type = document.getElementById("analysisType").value;
+
+    if (type === "") {
+        alert("Please select analysis type");
+        return;
+    }
+
+    let quality = "GOOD";
+    let crops = [];
+    let fertilizer = "";
+    let tips = "Incorporate organic matter and mulch regularly.";
+
+    // pH + Moisture logic
+    if (type === "ph" || type === "full") {
+        const ph = Number(document.getElementById("ph").value);
+        const moisture = Number(document.getElementById("moisture").value);
+
+        if (!ph || !moisture) {
+            alert("Please enter pH and Moisture values");
+            return;
+        }
+
+        if (ph < 5.5 || ph > 8 || moisture < 30) {
+            quality = "POOR";
+        }
+    }
+
+    // NPK logic
+    if (type === "npk" || type === "full") {
+        const n = Number(document.getElementById("n").value);
+        const p = Number(document.getElementById("p").value);
+        const k = Number(document.getElementById("k").value);
+
+        if (!n || !p || !k) {
+            alert("Please enter NPK values");
+            return;
+        }
+
+        if (n > 80) {
+            crops = ["Wheat", "Rice", "Maize"];
+        } else {
+            crops = ["Barley", "Millets"];
+        }
+
+        if (n < 50 || p < 40 || k < 40) {
+            fertilizer = "Apply balanced N-P-K (10-10-10) fertilizer.";
+        } else {
+            fertilizer = "Soil nutrients are balanced.";
+        }
+    }
+
+    document.getElementById("quality").innerText =
+        "🌿 Soil Quality: " + quality;
+
+    document.getElementById("crops").innerHTML =
+        crops.map(c => `<li>${c}</li>`).join("");
+
+    document.getElementById("fertilizer").innerText = fertilizer;
+    document.getElementById("tips").innerText = tips;
+}
+</script>
+
+</body>
+</html>

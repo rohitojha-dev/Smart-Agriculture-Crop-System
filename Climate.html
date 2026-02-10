@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Climate Status & Farming Advisory</title>
+    <link rel="stylesheet" href="climate.css">
+</head>
+<body>
+
+<div class="bg">
+    <!-- HEADER -->
+    <div class="top">
+        <div class="logo">
+            🌱 <span>Smart Agriculture</span><br>
+            <small>Crop recommendation system</small>
+        </div>
+        <div class="time" id="time"></div>
+    </div>
+
+    <h1>CLIMATE STATUS &<br>FARMING ADVISORY</h1>
+
+    <!-- MAIN GRID -->
+    <div class="grid">
+
+        <!-- LOCATION -->
+        <div class="card small">
+            <h3>Location Input</h3>
+            <input type="text" id="city" placeholder="Enter city name">
+            <button onclick="getWeather()">Get Climate Data</button>
+        </div>
+
+        <!-- LIVE WEATHER -->
+        <div class="card big">
+            <h3>Live Weather Integration</h3>
+            <p class="location" id="location">--</p>
+
+            <div class="temp">
+                ☀️ <span id="temp">--</span>°C
+            </div>
+
+            <p>Humidity: <span id="humidity">--</span>%</p>
+            <p>Wind: <span id="wind">--</span> km/h</p>
+
+            <small>Updated via OpenWeatherMap API</small>
+        </div>
+
+        <!-- RAIN -->
+        <div class="card small">
+            <h3>Rainfall Probability</h3>
+            <div class="percent" id="rainProb">--%</div>
+        </div>
+
+        <!-- WEATHER CONDITION -->
+        <div class="card small">
+            <h3>Weather Condition</h3>
+            <div class="condition" id="condition">--</div>
+        </div>
+
+        <!-- SMART SUGGESTIONS -->
+        <div class="card medium">
+            <h3>Smart Suggestions</h3>
+            <p><b>Suitable crops:</b> <span id="crops">--</span></p>
+            <p><b>Irrigation advice:</b> <span id="advice">--</span></p>
+        </div>
+
+    </div>
+
+    <!-- ALERT -->
+    <div class="alert" id="alertBox">
+        WEATHER ALERT: --
+    </div>
+
+    <footer>
+        Made with Python & Scikit-learn
+    </footer>
+</div>
+
+<script src="climate.js"></script>
+</body>
+</html>

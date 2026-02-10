@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Prediction Dashboard</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+<div class="bg">
+    <div class="dashboard">
+        <h1>Crop Prediction Dashboard</h1>
+
+        <div class="card">
+
+            <!-- LEFT PANEL -->
+            <div class="left">
+                <h3>Input Parameters</h3>
+
+                <label>Soil Type</label>
+                <select id="soil">
+                    <option>Alluvial</option>
+                    <option>Black</option>
+                    <option>Red</option>
+                </select>
+
+                <label>Season</label>
+                <select id="season">
+                    <option>Rabi</option>
+                    <option>Kharif</option>
+                    <option>Summer</option>
+                </select>
+
+                <label>Temperature (°C)</label>
+                <input type="number" id="temp" value="25">
+
+                <label>Rainfall (mm)</label>
+                <input type="number" id="rain" value="1200">
+
+                <label>Soil pH</label>
+                <input type="number" step="0.1" id="ph" value="6.5">
+
+                <button onclick="predictCrop()">Predict Crop</button>
+
+                <p class="path">
+                    Home → Start Prediction Now → Prediction Dashboard
+                </p>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right">
+                <h3>Prediction Results</h3>
+                <div class="result-box" id="result">
+                    Click "Predict Crop" to see results
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script >function predictCrop() {
+
+    const soil = document.getElementById("soil").value;
+    const season = document.getElementById("season").value;
+    const temp = Number(document.getElementById("temp").value);
+    const rain = Number(document.getElementById("rain").value);
+    const ph = Number(document.getElementById("ph").value);
+
+    let crop;
+
+    // Rule-based prediction logic
+    if (season === "Kharif" && rain >= 1000 && temp >= 20 && temp <= 35) {
+        crop = "🌾 Rice";
+    }
+    else if (season === "Rabi" && temp >= 10 && temp <= 25 && ph >= 6 && ph <= 7.5) {
+        crop = "🌿 Wheat";
+    }
+    else if (season === "Summer" && temp >= 25 && temp <= 40) {
+        crop = "🌽 Maize";
+    }
+    else if (soil === "Black" && ph >= 6 && ph <= 8) {
+        crop = "🥔 Potato";
+    }
+    else {
+        crop = "🌱 Barley";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <div>
+            <h2>Prediction Result</h2>
+            <p><b>Soil Type:</b> ${soil}</p>
+            <p><b>Season:</b> ${season}</p>
+            <p><b>Temperature:</b> ${temp} °C</p>
+            <p><b>Rainfall:</b> ${rain} mm</p>
+            <p><b>Soil pH:</b> ${ph}</p>
+            <hr>
+            <h3 style="color:#2f7d64">
+                Recommended Crop: ${crop}
+            </h3>
+        </div>
+    `;
+}
+
+
+</script>
+</body>
+</html>

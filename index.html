@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCrop - Crop Recommendation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        🌱 <span>SmartCrop</span>
+    </div>
+    <ul class="nav-links">
+        <li class="active">Home</li>
+        <li>Predict Crop</li>
+        <li>Fertilizer</li>
+        <li>About Us</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <img src="https://t3.ftcdn.net/jpg/05/02/18/64/360_F_502186443_Kubg3Wl76uE8BYl1tcAuYYXgGKAaO6r4.jpg" alt="Farming" class="hero-img">
+
+    <div class="hero-content">
+        <h1>Smart Agriculture Crop system</h1>
+        <p>
+            Apni mitti aur mausam ke mutabiq sahi fasal chunein
+            aur apni paidawar badhayein
+        </p>
+        <button class="btn"> <a href="form.html">Start Prediction Now</a></button>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Features</h2>
+  <a href="soil.html">
+    <div class="feature-box">
+        <div class="card">
+            <i class="fas fa-seedling"></i>
+            <h3>Soil Analysis</h3>
+            <p>(NPK Values)</p>
+        </div>
+        </div>
+        
+  </a> 
+  <a href="Climate.html">
+      <div class="feature-box">
+        <div class="card">
+            <i class="fas fa-cloud-sun"></i>
+            <h3>Climate Check</h3>
+            <p>(Weather API)</p>
+        </div>
+        </div>
+  </a>
+  <a href="Instant Results.html">
+          <div class="feature-box">
+        <div class="card">
+            <i class="fas fa-stopwatch"></i>
+            <h3>Instant Results</h3>
+            <p>(Quick Recommendation)</p>
+        </div>
+   </div>
+   </a>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <i class="fas fa-pen"></i>
+            <p>Step 1: Input Soil Data</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+            <i class="fas fa-brain"></i>
+            <p>Step 2: AI Analysis</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+            <i class="fas fa-check-circle"></i>
+            <p>Step 3: Get Result</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="social">
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+    </div>
+    <p id="time"></p>
+</footer>
+
+<script>
+    function predictCrop() {
+    const crops = ["🌾 Rice", "🌽 Maize", "🌿 Wheat", "🍚 Barley", "🥔 Potato"];
+    const randomCrop = crops[Math.floor(Math.random() * crops.length)];
+
+    document.getElementById("result").innerHTML =
+        `<strong>Recommended Crop:</strong><br><br>${randomCrop}`;
+}
+
+</script>
+</body>
+</html>

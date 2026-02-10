@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* BACKGROUND */
+.bg {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #9de5d3, #3f7f6b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* DASHBOARD */
+.dashboard {
+    width: 900px;
+}
+
+.dashboard h1 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #134c40;
+    letter-spacing: 0.5px;
+    animation: slideDown 0.8s ease;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: 32px;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+    animation: fadeUp 0.9s ease;
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* LEFT & RIGHT */
+.left, .right {
+    width: 50%;
+}
+
+.left h3, .right h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    color: #245f53;
+}
+
+/* LABEL */
+.left label {
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* INPUTS */
+.left input,
+.left select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 12px;
+    border: 1px solid #cfded8;
+    background: #f9fbfa;
+    font-size: 14px;
+    transition: all 0.35s ease;
+}
+
+.left input:hover,
+.left select:hover {
+    background: #ffffff;
+}
+
+.left input:focus,
+.left select:focus {
+    outline: none;
+    border-color: #3fae8b;
+    box-shadow: 0 0 0 4px rgba(63,174,139,0.25);
+    transform: scale(1.02);
+}
+
+/* BUTTON */
+.left button {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #2f7d64, #63d6b0);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.left button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 35px rgba(47,125,100,0.45);
+}
+
+.left button:active {
+    transform: scale(0.98);
+}
+
+/* PATH */
+.path {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* RESULT BOX */
+.result-box {
+    height: 260px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f7fbf9, #ffffff);
+    box-shadow: inset 0 0 0 2px #d8eee6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #2f5f52;
+    padding: 25px;
+    font-size: 16px;
+    transition: all 0.4s ease;
+}
+
+.result-box.show {
+    animation: pop 0.6s ease;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,102 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+.bg{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.25),rgba(0,0,0,0.25)),
+      url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+    background-size:cover;
+    background-position:center;
+    padding:40px;
+    position:relative;
+}
+
+.title{
+    color:white;
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+.container{
+    display:flex;
+    gap:30px;
+    position:relative;
+    z-index:10;        /* ⭐ IMPORTANT */
+}
+
+.card{
+    background:rgba(25,95,80,0.9);
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    width:100%;
+}
+
+.input-card{ width:35%; }
+.result-card{ width:65%; }
+
+label{
+    margin-top:15px;
+    display:block;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin-top:5px;
+    cursor:pointer;
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#2ecc71;
+    color:#033;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.crop{
+    font-size:48px;
+    margin:25px 0;
+    font-weight:800;
+}
+
+.tag{
+    background:#2ecc71;
+    color:#033;
+    padding:10px 15px;
+    border-radius:20px;
+    display:inline-block;
+}
+
+.bottom{
+    display:flex;
+    gap:20px;
+    margin-top:30px;
+}
+
+.mini{
+    flex:1;
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* safety */
+select, button {
+    position:relative;
+    z-index:20;
+}
